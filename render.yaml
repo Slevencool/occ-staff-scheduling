@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: oceanside-staff
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: oceanside-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /data/oceanside.db
+      - key: DATA_DIR
+        value: /data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: dev
+      - key: EMAIL_FROM
+        value: Oceanside Country Club Tennis <tennis@oceansidecountryclub.com>
+      - key: VAPID_SUBJECT
+        value: mailto:tennis@oceansidecountryclub.com
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: POSTMARK_SERVER_TOKEN
+        sync: false

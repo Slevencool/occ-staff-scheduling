@@ -1,0 +1,40 @@
+{
+  "name": "oceanside-staff-schedule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Oceanside Country Club — staff scheduling, programming-change alerts, and pro lesson booking PWA.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --experimental-strip-types --watch server/index.ts",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node --experimental-strip-types server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.9",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
+    "express": "^4.21.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "playwright": "^1.57.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1",
+    "vitest": "^2.1.9"
+  }
+}
