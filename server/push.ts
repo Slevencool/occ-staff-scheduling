@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import * as webpush from 'web-push'
+import webpush from 'web-push'
 import type { DatabaseSync } from 'node:sqlite'
 import { dataDir } from './db.ts'
 import { newId } from './auth.ts'
